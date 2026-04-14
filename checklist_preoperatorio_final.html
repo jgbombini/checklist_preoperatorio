@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1a5276">
+<meta property="og:title" content="Checklist Pré-Operatório — Dr. José Gustavo Bombini">
+<meta property="og:description" content="Preencha antes da sua consulta com o anestesiologista. Rápido, seguro e direto do celular.">
+<title>Checklist Pré-Operatório</title>
+<style>
+/* ── Reset & base ─────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:16px;line-height:1.6;background:#f0f4f8;color:#1a202c;min-height:100vh}
+
+/* ── Layout ───────────────────────────────────────────────────── */
+.shell{max-width:640px;margin:0 auto;min-height:100vh;background:#fff;
+  box-shadow:0 0 40px rgba(0,0,0,.08);display:flex;flex-direction:column}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.app-header{background:#1a5276;color:#fff;padding:1.25rem 1.25rem .875rem;position:sticky;top:0;z-index:100}
+.app-header-top{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.logo-circle{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.header-titles h1{font-size:15px;font-weight:600;line-height:1.3}
+.header-titles p{font-size:12px;opacity:.75;line-height:1.3}
+.progress-wrap{background:rgba(255,255,255,.2);border-radius:4px;height:5px;overflow:hidden}
+.progress-bar{height:100%;background:#5dade2;border-radius:4px;transition:width .4s ease;width:12.5%}
+.progress-info{display:flex;justify-content:space-between;font-size:11px;
+  opacity:.8;margin-top:4px}
+
+/* ── Content area ─────────────────────────────────────────────── */
+.content{flex:1;padding:1.25rem;overflow-x:hidden}
+
+/* ── Section transitions ──────────────────────────────────────── */
+.section{display:none}
+.section.active{display:block;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+
+/* ── Section header ───────────────────────────────────────────── */
+.sec-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;
+  padding-bottom:.875rem;border-bottom:2px solid #edf2f7}
+.sec-emoji{width:44px;height:44px;border-radius:12px;background:#ebf8ff;
+  display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.sec-head h2{font-size:18px;font-weight:600;color:#1a5276}
+.sec-head p{font-size:13px;color:#718096;margin-top:1px}
+
+/* ── Cards ────────────────────────────────────────────────────── */
+.card{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;
+  padding:1.125rem;margin-bottom:1rem;overflow:hidden}
+.card-title{font-size:14px;font-weight:600;color:#2d3748;margin-bottom:.875rem;
+  display:flex;align-items:center;gap:6px}
+
+/* ── Form fields ──────────────────────────────────────────────── */
+.field{margin-bottom:1rem}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;font-weight:600;color:#4a5568;margin-bottom:5px}
+.field .hint{font-size:12px;color:#a0aec0;margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:10px;
+  font-size:15px;font-family:inherit;color:#1a202c;background:#fff;
+  -webkit-appearance:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:#3182ce;box-shadow:0 0 0 3px rgba(49,130,206,.1)}
+.field textarea{resize:vertical;min-height:80px;line-height:1.5}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23718096' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+
+/* ── Pergunta sim/não ─────────────────────────────────────────── */
+.q-item{padding:.875rem 0;border-bottom:1px solid #f7fafc}
+.q-item:last-child{border-bottom:none;padding-bottom:0}
+.q-item:first-child{padding-top:0}
+.q-text{font-size:14px;font-weight:500;color:#2d3748;margin-bottom:4px;line-height:1.5}
+.q-sub{font-size:12px;color:#a0aec0;margin-bottom:.625rem;line-height:1.4}
+.q-extra{margin-top:.625rem;display:none}
+.q-extra textarea{width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:8px;
+  font-size:14px;font-family:inherit;resize:vertical;min-height:64px;color:#1a202c}
+.q-extra textarea:focus{outline:none;border-color:#3182ce}
+.yn-row{display:flex;gap:.5rem}
+.yn-btn{flex:1;padding:9px 8px;border:1.5px solid #e2e8f0;border-radius:10px;
+  font-size:13px;font-weight:500;cursor:pointer;background:#fff;color:#718096;
+  transition:all .15s;text-align:center}
+.yn-btn:active{transform:scale(.97)}
+.yn-btn.s-sim{background:#ebfbee;border-color:#48bb78;color:#276749}
+.yn-btn.s-nao{background:#f7fafc;border-color:#cbd5e0;color:#4a5568}
+.yn-btn.s-warn{background:#fffbeb;border-color:#f6ad55;color:#744210}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:20px;
+  vertical-align:middle;margin-left:5px}
+.tag.r{background:#fed7d7;color:#c53030}
+.tag.y{background:#fefcbf;color:#744210}
+
+/* ── Alertas ──────────────────────────────────────────────────── */
+.alert{border-radius:12px;padding:.875rem 1rem;font-size:13px;
+  line-height:1.6;margin-bottom:1rem;display:flex;gap:.625rem}
+.alert-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.alert.info{background:#ebf8ff;color:#2b6cb0;border:1px solid #bee3f8}
+.alert.warn{background:#fffbeb;color:#744210;border:1px solid #fef3c7}
+.alert.danger{background:#fff5f5;color:#c53030;border:1px solid #fed7d7}
+.alert.success{background:#f0fff4;color:#276749;border:1px solid #c6f6d5}
+
+/* ── Jejum visual ─────────────────────────────────────────────── */
+.jejum-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
+.jejum-box{border-radius:12px;padding:.875rem;border:1.5px solid}
+.jejum-box.ok{background:#f0fff4;border-color:#c6f6d5}
+.jejum-box.no{background:#fff5f5;border-color:#fed7d7}
+.jejum-box h4{font-size:13px;font-weight:700;margin-bottom:.5rem}
+.jejum-box.ok h4{color:#276749}
+.jejum-box.no h4{color:#c53030}
+.jejum-box li{font-size:12px;line-height:1.7;list-style:none;padding-left:1.25rem;position:relative}
+.jejum-box li::before{position:absolute;left:0;font-weight:700}
+.jejum-box.ok li::before{content:"✓";color:#48bb78}
+.jejum-box.no li::before{content:"✕";color:#fc8181}
+.prazos-box{background:#f7fafc;border-radius:12px;padding:.875rem;margin-bottom:1rem;
+  border:1.5px solid #e2e8f0}
+.prazos-box h4{font-size:13px;font-weight:700;color:#2d3748;margin-bottom:.625rem}
+.prazo-row{display:flex;gap:.625rem;align-items:baseline;margin-bottom:3px}
+.prazo-t{font-size:13px;font-weight:700;color:#3182ce;min-width:56px;flex-shrink:0}
+.prazo-d{font-size:13px;color:#4a5568}
+
+/* ── Lista de remédios ────────────────────────────────────────── */
+.med-header{display:grid;grid-template-columns:2.5fr 1fr 1.2fr 28px;gap:6px;
+  padding:0 0 4px;font-size:11px;font-weight:700;color:#a0aec0;
+  text-transform:uppercase;letter-spacing:.5px}
+.med-row-wrap{display:grid;grid-template-columns:2.5fr 1fr 1.2fr 28px;
+  gap:6px;margin-bottom:6px;align-items:center}
+.med-row-wrap input{padding:9px 10px;border:1.5px solid #e2e8f0;border-radius:8px;
+  font-size:14px;font-family:inherit;width:100%;color:#1a202c}
+.med-row-wrap input:focus{outline:none;border-color:#3182ce}
+.med-del{width:28px;height:28px;border:none;background:none;cursor:pointer;
+  color:#fc8181;font-size:18px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;border-radius:6px}
+.med-del:hover{background:#fff5f5}
+.btn-add-med{width:100%;padding:10px;border:2px dashed #bee3f8;border-radius:10px;
+  background:none;color:#3182ce;font-size:14px;font-weight:500;cursor:pointer;
+  margin-top:4px;transition:background .15s}
+.btn-add-med:hover{background:#ebf8ff}
+
+/* ── Navegação ────────────────────────────────────────────────── */
+.nav{display:flex;gap:.625rem;padding:1rem 1.25rem;background:#fff;
+  border-top:1px solid #e2e8f0;position:sticky;bottom:0;z-index:100}
+.btn-back{padding:13px 20px;border:1.5px solid #e2e8f0;border-radius:12px;
+  background:#fff;color:#4a5568;font-size:15px;font-weight:500;cursor:pointer;
+  flex-shrink:0;transition:background .15s}
+.btn-back:hover{background:#f7fafc}
+.btn-next,.btn-submit{flex:1;padding:13px 20px;border:none;border-radius:12px;
+  font-size:15px;font-weight:600;cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-next{background:#1a5276;color:#fff}
+.btn-next:hover{background:#154360}
+.btn-next:active{transform:scale(.98)}
+.btn-submit{background:#276749;color:#fff}
+.btn-submit:hover{background:#1e5138}
+
+/* ── Resumo ───────────────────────────────────────────────────── */
+.resumo-block{margin-bottom:1.25rem;padding-left:.875rem;
+  border-left:3px solid #bee3f8}
+.resumo-block h3{font-size:13px;font-weight:700;color:#2b6cb0;
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem}
+.resumo-line{font-size:14px;color:#4a5568;margin-bottom:3px;line-height:1.5}
+.resumo-line strong{color:#1a202c}
+.alerta-chip{font-size:13px;padding:5px 10px;border-radius:8px;
+  margin-bottom:4px;display:flex;align-items:flex-start;gap:.5rem;line-height:1.4}
+.alerta-chip.red{background:#fff5f5;color:#c53030;border:1px solid #fed7d7}
+.alerta-chip.yellow{background:#fffbeb;color:#744210;border:1px solid #fef3c7}
+
+/* ── Botões de ação finais ────────────────────────────────────── */
+.action-btns{display:flex;flex-direction:column;gap:.625rem;margin-top:1rem}
+.action-btn{display:flex;align-items:center;gap:.625rem;padding:13px 16px;
+  border-radius:12px;border:none;font-size:14px;font-weight:600;cursor:pointer;
+  width:100%;text-align:left;transition:all .15s}
+.action-btn:active{transform:scale(.98)}
+.btn-whatsapp{background:#25d366;color:#fff}
+.btn-whatsapp:hover{background:#1ebe5a}
+.btn-print{background:#f7fafc;color:#2d3748;border:1.5px solid #e2e8f0}
+.btn-print:hover{background:#edf2f7}
+.btn-email{background:#ebf8ff;color:#2b6cb0;border:1.5px solid #bee3f8}
+.btn-email:hover{background:#dbeafe}
+.action-icon{font-size:20px;flex-shrink:0}
+
+/* ── Toast ────────────────────────────────────────────────────── */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#2d3748;color:#fff;padding:10px 18px;border-radius:24px;
+  font-size:14px;opacity:0;transition:all .3s;pointer-events:none;
+  white-space:nowrap;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── Chip de status ───────────────────────────────────────────── */
+.step-chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.875rem}
+.step-chip{font-size:11px;padding:3px 8px;border-radius:12px;
+  background:#f7fafc;color:#a0aec0;border:1px solid #e2e8f0;font-weight:500}
+.step-chip.done{background:#ebfbee;color:#276749;border-color:#c6f6d5}
+.step-chip.cur{background:#ebf8ff;color:#2b6cb0;border-color:#bee3f8}
+
+/* ── Responsivo ───────────────────────────────────────────────── */
+@media(max-width:380px){
+  .row2{grid-template-columns:1fr}
+  .jejum-grid{grid-template-columns:1fr}
+  .med-header,.med-row-wrap{grid-template-columns:1fr 1fr;gap:4px}
+  .med-header span:nth-child(3),.med-row-wrap input:nth-child(3){display:none}
+  .med-del{grid-column:2;justify-self:end}
+}
+
+/* ── Print ────────────────────────────────────────────────────── */
+@media print{
+  .app-header,.nav,.action-btns,.step-chips{display:none!important}
+  .section{display:block!important}
+  .shell{box-shadow:none;max-width:100%}
+  body{background:#fff}
+  .content{padding:.5rem}
+  .card{break-inside:avoid;border:1px solid #ccc}
+  .sec-head{margin-bottom:.75rem}
+  .q-item{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="app-header-top">
+    <div class="logo-circle">🩺</div>
+    <div class="header-titles">
+      <h1>Checklist Pré-Operatório</h1>
+      <p>Dr. José Gustavo Bombini · CRM-SP 112.643 · RQE 34765</p>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="prog"></div></div>
+  <div class="progress-info">
+    <span id="prog-label">Etapa 1 de 8</span>
+    <span id="prog-pct">12%</span>
+  </div>
+</header>
+
+<!-- CONTEÚDO -->
+<main class="content" id="main-content">
+
+  <!-- ════ ETAPA 1 — DADOS ════ -->
+  <section class="section active" id="s1">
+    <div class="sec-head">
+      <div class="sec-emoji">👤</div>
+      <div><h2>Seus dados</h2><p>Preencha as informações básicas</p></div>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label>Nome completo <span style="color:#e53e3e">*</span></label>
+        <input type="text" id="f-nome" placeholder="Seu nome e sobrenome" autocomplete="name">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Data de nascimento <span style="color:#e53e3e">*</span></label>
+          <input type="date" id="f-nasc">
+        </div>
+        <div class="field">
+          <label>Sexo</label>
+          <select id="f-sexo">
+            <option value="">Selecione</option>
+            <option>Masculino</option>
+            <option>Feminino</option>
+            <option>Prefiro não informar</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Peso (kg)</label>
+          <input type="number" id="f-peso" placeholder="ex.: 72" min="20" max="300" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label>Altura (cm)</label>
+          <input type="number" id="f-altura" placeholder="ex.: 168" min="100" max="220" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field">
+        <label>Cirurgia / procedimento previsto <span style="color:#e53e3e">*</span></label>
+        <input type="text" id="f-cirurgia" placeholder="Nome da cirurgia ou procedimento">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Data prevista</label>
+          <input type="date" id="f-dtcir">
+        </div>
+        <div class="field">
+          <label>Médico cirurgião</label>
+          <input type="text" id="f-cirurgiao" placeholder="Nome do cirurgião">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Telefone / WhatsApp</label>
+        <input type="tel" id="f-fone" placeholder="(00) 00000-0000" inputmode="tel">
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ ETAPA 2 — JEJUM ════ -->
+  <section class="section" id="s2">
+    <div class="sec-head">
+      <div class="sec-emoji">🍽️</div>
+      <div><h2>Orientações de jejum</h2><p>O que comer e beber antes da cirurgia</p></div>
+    </div>
+    <div class="alert warn">
+      <span class="alert-icon">⚠️</span>
+      <span>O jejum é obrigatório para sua segurança. Estômago cheio pode causar complicações graves durante a anestesia.</span>
+    </div>
+    <div class="prazos-box">
+      <h4>⏰ Prazos mínimos antes da cirurgia</h4>
+      <div class="prazo-row"><span class="prazo-t">2 horas</span><span class="prazo-d">Água, chá puro, café puro, suco coado sem polpa</span></div>
+      <div class="prazo-row"><span class="prazo-t">4 horas</span><span class="prazo-d">Leite materno (somente bebês)</span></div>
+      <div class="prazo-row"><span class="prazo-t">6 horas</span><span class="prazo-d">Refeição leve: torrada, biscoito, fruta</span></div>
+      <div class="prazo-row"><span class="prazo-t">8 horas</span><span class="prazo-d">Refeição completa: arroz, feijão, carne, frituras</span></div>
+    </div>
+    <div class="jejum-grid">
+      <div class="jejum-box ok">
+        <h4>✓ Pode até 2h antes</h4>
+        <ul>
+          <li>Água pura</li><li>Chá sem leite</li><li>Café sem leite</li>
+          <li>Suco coado sem polpa</li><li>Água de coco</li>
+        </ul>
+      </div>
+      <div class="jejum-box no">
+        <h4>✕ Proibido no dia</h4>
+        <ul>
+          <li>Leite e derivados</li><li>Café com leite</li>
+          <li>Suco com polpa</li><li>Alimentos sólidos</li>
+          <li>Balas e chicletes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" id="card-jejum"></div>
+  </section>
+
+  <!-- ════ ETAPA 3 — DOENÇAS ════ -->
+  <section class="section" id="s3">
+    <div class="sec-head">
+      <div class="sec-emoji">🏥</div>
+      <div><h2>Sua saúde</h2><p>Marque "Sim" nas condições que você tem ou já teve</p></div>
+    </div>
+    <div class="card" id="card-doencas"></div>
+    <div class="field" style="margin-top:1rem">
+      <label>Outras condições de saúde não listadas acima</label>
+      <textarea id="f-outras" placeholder="Descreva aqui se tiver algo a acrescentar..."></textarea>
+    </div>
+  </section>
+
+  <!-- ════ ETAPA 4 — REMÉDIOS ════ -->
+  <section class="section" id="s4">
+    <div class="sec-head">
+      <div class="sec-emoji">💊</div>
+      <div><h2>Seus remédios</h2><p>Marque os que você usa atualmente</p></div>
+    </div>
+    <div class="alert warn">
+      <span class="alert-icon">⚠️</span>
+      <span><strong>Nunca suspenda remédios por conta própria.</strong> O anestesiologista avaliará seu caso e dará a orientação final.</span>
+    </div>
+    <div class="alert info">
+      <span class="alert-icon">ℹ️</span>
+      <span>A maioria dos remédios de uso contínuo deve ser mantida normalmente. Marque tudo que você toma para que o médico possa orientá-lo.</span>
+    </div>
+    <div class="card" id="card-rem"></div>
+    <div class="card" style="margin-top:1rem">
+      <div class="card-title">📝 Lista completa dos seus remédios</div>
+      <div class="alert info" style="margin-bottom:.875rem">
+        <span class="alert-icon">ℹ️</span>
+        <span style="font-size:12px">Inclua todos os remédios — com ou sem receita, vitaminas e suplementos</span>
+      </div>
+      <div class="med-header"><span>Nome do remédio</span><span>Dose</span><span>Frequência</span><span></span></div>
+      <div id="med-lista"></div>
+      <button class="btn-add-med" onclick="addMed()">+ Adicionar remédio</button>
+    </div>
+  </section>
+
+  <!-- ════ ETAPA 5 — ANESTESIA PRÉVIA ════ -->
+  <section class="section" id="s5">
+    <div class="sec-head">
+      <div class="sec-emoji">💉</div>
+      <div><h2>Anestesias anteriores</h2><p>Experiências com cirurgias passadas</p></div>
+    </div>
+    <div class="card" id="card-anest"></div>
+    <div class="field" style="margin-top:1rem">
+      <label>Descreva qualquer reação que teve com anestesia anteriormente</label>
+      <textarea id="f-obsanest" placeholder="Ex.: acordei durante a cirurgia, tive febre muito alta, vômitos intensos, ficou arroxeado..."></textarea>
+    </div>
+  </section>
+
+  <!-- ════ ETAPA 6 — ALERGIAS ════ -->
+  <section class="section" id="s6">
+    <div class="sec-head">
+      <div class="sec-emoji">🚨</div>
+      <div><h2>Alergias</h2><p>Informe todas as suas alergias</p></div>
+    </div>
+    <div class="alert danger">
+      <span class="alert-icon">🚨</span>
+      <span><strong>Informe todas as alergias</strong> — mesmo as que parecem pequenas. Uma alergia não declarada pode causar risco de vida durante a anestesia.</span>
+    </div>
+    <div class="card" id="card-alerg"></div>
+    <div class="field" style="margin-top:1rem">
+      <label>Descreva detalhadamente suas alergias e o que aconteceu</label>
+      <textarea id="f-obsalerg" placeholder="Ex.: penicilina — apareceu urticária e falta de ar. Dipirona — queda de pressão..."></textarea>
+    </div>
+  </section>
+
+  <!-- ════ ETAPA 7 — HÁBITOS ════ -->
+  <section class="section" id="s7">
+    <div class="sec-head">
+      <div class="sec-emoji">🔍</div>
+      <div><h2>Hábitos</h2><p>Responda com sinceridade — sem julgamentos</p></div>
+    </div>
+    <div class="alert info">
+      <span class="alert-icon">ℹ️</span>
+      <span>Estas informações são confidenciais e afetam diretamente a segurança da sua anestesia.</span>
+    </div>
+    <div class="card" id="card-hab"></div>
+  </section>
+
+  <!-- ════ ETAPA 8 — RESUMO ════ -->
+  <section class="section" id="s8">
+    <div class="sec-head">
+      <div class="sec-emoji">📋</div>
+      <div><h2>Seu resumo</h2><p>Apresente ao Dr. Bombini na consulta</p></div>
+    </div>
+    <div class="alert success">
+      <span class="alert-icon">✅</span>
+      <span>Checklist concluído! Salve ou compartilhe o resumo abaixo com o seu anestesiologista.</span>
+    </div>
+    <div id="resumo-wrap"></div>
+    <div class="action-btns">
+      <button class="action-btn btn-whatsapp" onclick="enviarWpp()">
+        <span class="action-icon">💬</span>Enviar por WhatsApp para o consultório
+      </button>
+      <button class="action-btn btn-print" onclick="window.print()">
+        <span class="action-icon">🖨️</span>Imprimir ou salvar como PDF
+      </button>
+      <button class="action-btn btn-email" onclick="copiarResumo()">
+        <span class="action-icon">📋</span>Copiar resumo
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- NAV FIXA -->
+<footer class="nav" id="nav-bar">
+  <button class="btn-back" id="btn-back" onclick="navBack()" style="display:none">← Voltar</button>
+  <button class="btn-next" id="btn-next" onclick="navNext()">Próximo →</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Estado ─────────────────────────────────────────────────────────────────
+const D = {};       // dados do formulário
+let step = 1;
+const NSTEPS = 8;
+let meds = [{n:'',d:'',f:''}];
+
+// ── Perguntas ──────────────────────────────────────────────────────────────
+const Q_JEJUM = [
+  {id:'jq1', t:'Você tem refluxo, azia frequente ou queimação no estômago?', tag:'y',
+   sub:'Pode ser necessária medicação preventiva antes da anestesia', extra:'Está em tratamento? Usa algum remédio para isso?'},
+  {id:'jq2', t:'Você tem diabetes?',
+   sub:'Pacientes diabéticos têm orientações específicas sobre remédios e jejum', extra:'Tipo 1 ou Tipo 2? Usa insulina?'},
+  {id:'jq3', t:'Usou injeção de emagrecimento ou diabetes na última semana?', tag:'r',
+   sub:'Ozempic, Mounjaro, Saxenda, Wegovy, Victoza — retardam a digestão', extra:'Qual o nome e a dose? Com que frequência usa (diário/semanal)?'},
+];
+
+const Q_DOENCAS = [
+  {id:'d01', t:'Pressão alta (hipertensão)?'},
+  {id:'d02', t:'Diabetes?', extra:'Tipo 1 (insulina) ou Tipo 2? Tempo de diagnóstico?'},
+  {id:'d03', t:'Infarto, angina ou stent coronariano?', tag:'r', extra:'Quando foi? Nome do cardiologista?'},
+  {id:'d04', t:'Marca-passo ou desfibrilador implantado?', tag:'r'},
+  {id:'d05', t:'Insuficiência cardíaca ("coração fraco")?', tag:'r'},
+  {id:'d06', t:'Derrame ou AVC?', tag:'y', extra:'Quando ocorreu? Teve sequelas?'},
+  {id:'d07', t:'Problema de coagulação, trombose ou embolia?', tag:'r', extra:'Qual diagnóstico? Em tratamento?'},
+  {id:'d08', t:'Asma, bronquite ou DPOC (enfisema)?', tag:'y', extra:'Usa bombinha inalatória?'},
+  {id:'d09', t:'Apneia do sono? Usa CPAP?', tag:'y'},
+  {id:'d10', t:'Doença renal ou faz diálise?', tag:'y'},
+  {id:'d11', t:'Problema no fígado (hepatite, cirrose)?', tag:'y'},
+  {id:'d12', t:'Refluxo frequente ou úlcera?'},
+  {id:'d13', t:'Doença autoimune (lúpus, artrite, psoríase, Crohn)?', extra:'Nome da doença e medicamentos?'},
+  {id:'d14', t:'Transplante de órgão?', tag:'r', extra:'Qual órgão? Remédios em uso?'},
+  {id:'d15', t:'Doença de Parkinson?', tag:'r'},
+  {id:'d16', t:'Epilepsia ou convulsões?', tag:'r', extra:'Último episódio? Anticonvulsivante?'},
+  {id:'d17', t:'Depressão, ansiedade, bipolaridade ou outra condição mental?', extra:'Em tratamento? Medicamentos?'},
+  {id:'d18', t:'Está grávida ou pode estar grávida?', tag:'r'},
+  {id:'d19', t:'Obesidade (IMC acima de 35)?'},
+];
+
+const Q_REM = [
+  {id:'r01', t:'Remédio para pressão alta?', sub:'losartana, enalapril, anlodipino, atenolol, hidroclorotiazida...'},
+  {id:'r02', t:'Remédio para colesterol?', sub:'sinvastatina, atorvastatina, rosuvastatina...'},
+  {id:'r03', t:'Remédio para diabetes (comprimido)?', tag:'y', sub:'metformina, jardiance, farxiga, glibenclamida...'},
+  {id:'r04', t:'Insulina?', tag:'y', sub:'NPH, glargina, Toujeo, Lantus, lispro, asparte...'},
+  {id:'r05', t:'Injeção de emagrecimento (GLP-1)?', tag:'r', sub:'Ozempic, Wegovy, Mounjaro, Saxenda, Victoza...'},
+  {id:'r06', t:'AAS (Aspirina) diário?', sub:'AAS 100mg, Melhoral Cardio — uso cardíaco'},
+  {id:'r07', t:'Clopidogrel, Brilinta ou Prasugrel?', tag:'r', sub:'Plavix, Brilinta, Efient...'},
+  {id:'r08', t:'Anticoagulante oral?', tag:'r', sub:'Marevan/varfarina, Xarelto, Eliquis, Pradaxa...'},
+  {id:'r09', t:'Antidepressivo ou ansiolítico?', sub:'fluoxetina, sertralina, venlafaxina, escitalopram, alprazolam...'},
+  {id:'r10', t:'Inibidor da MAO (tipo especial de antidepressivo)?', tag:'r', sub:'fenelzina, tranilcipromina, selegilina, rasagilina'},
+  {id:'r11', t:'Antipsicótico ou estabilizador de humor?', sub:'risperidona, quetiapina, olanzapina, lítio...'},
+  {id:'r12', t:'Remédio para epilepsia?', tag:'r', sub:'fenitoína, carbamazepina, valproato, levetiracetam...'},
+  {id:'r13', t:'Corticoide há mais de 3 semanas?', tag:'y', sub:'prednisona, prednisolona, dexametasona, betametasona...'},
+  {id:'r14', t:'Remédio para Parkinson?', tag:'r', sub:'levodopa, pramipexol, rotigotina...'},
+  {id:'r15', t:'Anticoncepcional oral ou injetável combinado?', tag:'y', sub:'Diane, Yasmin, Yaz, Microvlar...'},
+  {id:'r16', t:'Terapia de reposição hormonal ou testosterona?', tag:'y', sub:'hormônios femininos ou masculinos'},
+  {id:'r17', t:'Imunossupressor ou medicamento biológico?', tag:'r', sub:'metotrexato, tacrolimo, adalimumabe, infliximabe...'},
+  {id:'r18', t:'Opioide ou analgésico forte diariamente?', tag:'y', sub:'morfina, oxicodona, metadona, tramadol contínuo...'},
+  {id:'r19', t:'Fitoterápico, suplemento ou vitamina em alta dose?', tag:'y', sub:'ginkgo biloba, ômega-3, ginseng, vitamina E, erva de São João...'},
+];
+
+const Q_ANEST = [
+  {id:'a01', t:'Já fez cirurgia com anestesia antes?'},
+  {id:'a02', t:'Você ou familiar teve reação grave à anestesia?', tag:'r', extra:'O que aconteceu exatamente?'},
+  {id:'a03', t:'Já disseram que sua garganta é difícil de intubar?', tag:'r'},
+  {id:'a04', t:'Tem dificuldade para abrir a boca ou girar o pescoço?', tag:'y'},
+  {id:'a05', t:'Teve náuseas e vômitos intensos após anestesia?', tag:'y'},
+  {id:'a06', t:'Já teve trombose após cirurgia?', tag:'r'},
+];
+
+const Q_ALERG = [
+  {id:'al01', t:'Alergia a algum remédio?', tag:'r', extra:'Nome do remédio e o que aconteceu?'},
+  {id:'al02', t:'Alergia a látex (borracha)?', tag:'r', sub:'Luvas e equipamentos cirúrgicos podem ter látex'},
+  {id:'al03', t:'Alergia a alimentos (frutos do mar, nozes, ovo)?', tag:'y', extra:'Quais e qual a reação?'},
+  {id:'al04', t:'Alergia a contraste de exame (iodo)?', tag:'r'},
+  {id:'al05', t:'Alergia a antibióticos (penicilina, amoxicilina)?', tag:'r', extra:'Qual e qual a reação?'},
+];
+
+const Q_HAB = [
+  {id:'h01', t:'Fuma ou fumou?', extra:'Quantos cigarros/dia? Há quanto tempo? Se parou, quando?'},
+  {id:'h02', t:'Bebe álcool com frequência?', extra:'Quantas doses por semana aproximadamente?'},
+  {id:'h03', t:'Usa maconha (cannabis)?', tag:'y', extra:'Com que frequência? Última vez?'},
+  {id:'h04', t:'Usa cocaína, anfetaminas ou outros estimulantes?', tag:'r', extra:'Última vez?'},
+  {id:'h05', t:'Usa opioides sem receita médica?', tag:'r', extra:'Qual substância?'},
+];
+
+// ── Render perguntas sim/não ────────────────────────────────────────────────
+function renderQs(containerId, perguntas) {
+  const c = document.getElementById(containerId);
+  if (!c || c.dataset.rendered) return;
+  c.dataset.rendered = '1';
+  perguntas.forEach(p => {
+    const wrap = document.createElement('div');
+    wrap.className = 'q-item';
+    let html = `<div class="q-text">${p.t}`;
+    if (p.tag === 'r') html += `<span class="tag r">Atenção</span>`;
+    if (p.tag === 'y') html += `<span class="tag y">Importante</span>`;
+    html += `</div>`;
+    if (p.sub) html += `<div class="q-sub">${p.sub}</div>`;
+    html += `<div class="yn-row" id="yn-${p.id}"></div>`;
+    if (p.extra) {
+      html += `<div class="q-extra" id="ex-${p.id}">
+        <textarea placeholder="${p.extra}" oninput="D['${p.id}_det']=this.value"></textarea>
+      </div>`;
+    }
+    wrap.innerHTML = html;
+    c.appendChild(wrap);
+    buildYN(p.id, p.tag);
+  });
+}
+
+function buildYN(id, warn) {
+  const c = document.getElementById('yn-' + id);
+  if (!c) return;
+  [['Sim','sim'], ['Não','nao'], ['Não sei','nsei']].forEach(([label, val]) => {
+    const b = document.createElement('button');
+    b.className = 'yn-btn';
+    b.textContent = label;
+    b.onclick = () => {
+      c.querySelectorAll('.yn-btn').forEach(x => x.className = 'yn-btn');
+      b.className = 'yn-btn ' + (val === 'sim' ? (warn ? 's-warn' : 's-sim') : 's-nao');
+      D[id] = val;
+      const ex = document.getElementById('ex-' + id);
+      if (ex) ex.style.display = val === 'sim' ? 'block' : 'none';
+    };
+    if (D[id] === val) {
+      b.className = 'yn-btn ' + (val === 'sim' ? (warn ? 's-warn' : 's-sim') : 's-nao');
+    }
+    c.appendChild(b);
+  });
+}
+
+// ── Remédios ────────────────────────────────────────────────────────────────
+function renderMeds() {
+  const c = document.getElementById('med-lista');
+  c.innerHTML = '';
+  meds.forEach((m, i) => {
+    const r = document.createElement('div');
+    r.className = 'med-row-wrap';
+    r.innerHTML = `
+      <input type="text" placeholder="Nome do remédio" value="${m.n}"
+        oninput="meds[${i}].n=this.value" style="border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 10px;font-size:14px;font-family:inherit;color:#1a202c">
+      <input type="text" placeholder="50mg" value="${m.d}"
+        oninput="meds[${i}].d=this.value" style="border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 10px;font-size:14px;font-family:inherit;color:#1a202c">
+      <input type="text" placeholder="1x ao dia" value="${m.f}"
+        oninput="meds[${i}].f=this.value" style="border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 10px;font-size:14px;font-family:inherit;color:#1a202c">
+      <button class="med-del" onclick="delMed(${i})" title="Remover">×</button>`;
+    c.appendChild(r);
+  });
+}
+function addMed() { meds.push({n:'',d:'',f:''}); renderMeds(); }
+function delMed(i) { if (meds.length > 1) { meds.splice(i,1); renderMeds(); } }
+
+// ── Navegação ───────────────────────────────────────────────────────────────
+function setStep(n) {
+  document.getElementById('s'+step).classList.remove('active');
+  step = n;
+  document.getElementById('s'+step).classList.add('active');
+  const pct = Math.round((n/NSTEPS)*100);
+  document.getElementById('prog').style.width = pct+'%';
+  document.getElementById('prog-label').textContent = 'Etapa '+n+' de '+NSTEPS;
+  document.getElementById('prog-pct').textContent = pct+'%';
+  document.getElementById('btn-back').style.display = n > 1 ? 'block' : 'none';
+  const nb = document.getElementById('btn-next');
+  if (n === NSTEPS) { nb.style.display = 'none'; }
+  else if (n === NSTEPS-1) { nb.textContent = 'Concluir ✓'; nb.className = 'btn-submit'; nb.style.display = 'flex'; }
+  else { nb.textContent = 'Próximo →'; nb.className = 'btn-next'; nb.style.display = 'flex'; }
+  document.getElementById('main-content').scrollTop = 0;
+  window.scrollTo(0,0);
+  if (n === 2) renderQs('card-jejum', Q_JEJUM);
+  if (n === 3) renderQs('card-doencas', Q_DOENCAS);
+  if (n === 4) { renderQs('card-rem', Q_REM); renderMeds(); }
+  if (n === 5) renderQs('card-anest', Q_ANEST);
+  if (n === 6) renderQs('card-alerg', Q_ALERG);
+  if (n === 7) renderQs('card-hab', Q_HAB);
+  if (n === 8) buildResumo();
+}
+
+function navNext() {
+  if (step === 1) {
+    if (!document.getElementById('f-nome').value.trim()) { toast('Preencha seu nome completo'); return; }
+    if (!document.getElementById('f-cirurgia').value.trim()) { toast('Informe a cirurgia prevista'); return; }
+    saveStep1();
+  }
+  setStep(step + 1);
+}
+function navBack() { if (step > 1) setStep(step - 1); }
+
+function saveStep1() {
+  D.nome = document.getElementById('f-nome').value.trim();
+  D.nasc = document.getElementById('f-nasc').value;
+  D.sexo = document.getElementById('f-sexo').value;
+  D.peso = document.getElementById('f-peso').value;
+  D.altura = document.getElementById('f-altura').value;
+  D.cirurgia = document.getElementById('f-cirurgia').value.trim();
+  D.dtcir = document.getElementById('f-dtcir').value;
+  D.cirurgiao = document.getElementById('f-cirurgiao').value.trim();
+  D.fone = document.getElementById('f-fone').value.trim();
+}
+
+// ── Toast ───────────────────────────────────────────────────────────────────
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── Resumo ──────────────────────────────────────────────────────────────────
+function sv(id) { return D[id]==='sim'?'Sim':D[id]==='nao'?'Não':D[id]==='nsei'?'Não sei':'—'; }
+function idade() {
+  if (!D.nasc) return '—';
+  return Math.floor((new Date()-new Date(D.nasc))/31557600000)+' anos';
+}
+function imc() {
+  if (!D.peso||!D.altura) return '—';
+  return (parseFloat(D.peso)/Math.pow(parseFloat(D.altura)/100,2)).toFixed(1)+' kg/m²';
+}
+
+function buildResumo() {
+  const wrap = document.getElementById('resumo-wrap');
+  wrap.innerHTML = '';
+  const alertas = [], atencoes = [];
+
+  // helper
+  const sec = (titulo, linhas) => {
+    const d = document.createElement('div');
+    d.className = 'resumo-block';
+    d.innerHTML = `<h3>${titulo}</h3>` + linhas.filter(Boolean).map(l=>`<div class="resumo-line">${l}</div>`).join('');
+    wrap.appendChild(d);
+  };
+
+  // Identificação
+  sec('Identificação', [
+    `<strong>Nome:</strong> ${D.nome||'—'}`,
+    `<strong>Idade:</strong> ${idade()} | <strong>Sexo:</strong> ${D.sexo||'—'} | <strong>IMC:</strong> ${imc()}`,
+    `<strong>Cirurgia:</strong> ${D.cirurgia||'—'}${D.dtcir?' em '+fmtData(D.dtcir):''}`,
+    D.cirurgiao?`<strong>Cirurgião:</strong> ${D.cirurgiao}`:null,
+    D.fone?`<strong>Contato:</strong> ${D.fone}`:null,
+  ]);
+
+  // Jejum
+  const jejLines = [
+    `<strong>Refluxo/azia:</strong> ${sv('jq1')}${D.jq1_det?' — '+D.jq1_det:''}`,
+    `<strong>Diabetes:</strong> ${sv('jq2')}${D.jq2_det?' — '+D.jq2_det:''}`,
+    `<strong>GLP-1 recente:</strong> ${sv('jq3')}${D.jq3_det?' — '+D.jq3_det:''}`,
+  ];
+  if (D.jq3==='sim') alertas.push('GLP-1/tirzepatida em uso recente — avaliar esvaziamento gástrico e prazo de suspensão');
+  if (D.jq1==='sim') atencoes.push('Refluxo confirmado — considerar medicação profilática pré-anestésica');
+  sec('Jejum / Fatores de risco gástrico', jejLines);
+
+  // Doenças
+  const dsim = Q_DOENCAS.filter(q=>D[q.id]==='sim');
+  const dlines = dsim.length
+    ? dsim.map(q=>`✓ ${q.t.replace('?','')}${D[q.id+'_det']?' — '+D[q.id+'_det']:''}`)
+    : ['Nenhuma comorbidade relatada'];
+  const outras = document.getElementById('f-outras')?.value;
+  if (outras) dlines.push(`<strong>Outras:</strong> ${outras}`);
+  if (D.d03==='sim') alertas.push('Doença coronariana / stent — avaliar antiagregação e risco cardíaco');
+  if (D.d04==='sim') alertas.push('Marca-passo ou desfibrilador implantado');
+  if (D.d07==='sim') alertas.push('Distúrbio de coagulação ou trombose prévia');
+  if (D.d14==='sim') alertas.push('Transplante de órgão — imunossupressão ativa');
+  if (D.d15==='sim') alertas.push('Doença de Parkinson — NÃO interromper levodopa');
+  if (D.d18==='sim') alertas.push('GESTAÇÃO confirmada ou suspeita — avaliação obrigatória');
+  sec('Comorbidades', dlines);
+
+  // Remédios
+  const rsim = Q_REM.filter(q=>D[q.id]==='sim');
+  const rlines = rsim.length
+    ? rsim.map(q=>`✓ ${q.t.replace('?','')}`)
+    : ['Nenhum medicamento de atenção relatado'];
+  if (D.r05==='sim') alertas.push('GLP-1/tirzepatida — avaliar suspensão e risco de broncoaspiração');
+  if (D.r08==='sim') alertas.push('Anticoagulante oral — avaliar suspensão, INR ou ponte com heparina');
+  if (D.r07==='sim') alertas.push('Clopidogrel/ticagrelor/prasugrel — suspensão depende da indicação');
+  if (D.r10==='sim') alertas.push('IMAO em uso — interação grave com meperidina e vasopressores adrenérgicos');
+  if (D.r14==='sim') alertas.push('Medicamento para Parkinson — administrar até 1h antes, reiniciar precocemente');
+  if (D.r04==='sim') atencoes.push('Insulina em uso — necessário ajuste de dose perioperatório');
+  if (D.r13==='sim') atencoes.push('Corticoide crônico — avaliar necessidade de dose de estresse');
+  if (D.r12==='sim') atencoes.push('Anticonvulsivante — verificar nível sérico pré-operatório');
+  if (D.r15==='sim') atencoes.push('Anticoncepcional oral combinado — avaliar suspensão em cirurgias de médio/grande porte');
+  sec('Medicamentos de atenção', rlines);
+
+  // Lista de remédios
+  const medValid = meds.filter(m=>m.n.trim());
+  if (medValid.length) {
+    sec('Lista de medicamentos em uso', medValid.map(m=>`<strong>${m.n}</strong>${m.d?' — '+m.d:''}${m.f?', '+m.f:''}`));
+  }
+
+  // Anestesia
+  const asim = Q_ANEST.filter(q=>D[q.id]==='sim');
+  const alines = [...asim.map(q=>`✓ ${q.t.replace('?','')}`),
+    document.getElementById('f-obsanest')?.value ? '📝 ' + document.getElementById('f-obsanest').value : null
+  ].filter(Boolean);
+  if (!alines.length) alines.push('Sem histórico de reações anestésicas relatadas');
+  if (D.a02==='sim') alertas.push('Reação grave à anestesia prévia — ver detalhes');
+  if (D.a03==='sim') alertas.push('Via aérea potencialmente difícil — avaliar na consulta');
+  sec('Histórico anestésico', alines);
+
+  // Alergias
+  const alsim = Q_ALERG.filter(q=>D[q.id]==='sim');
+  const allines = [...alsim.map(q=>`✓ ${q.t.replace('?','')}${D[q.id+'_det']?' — '+D[q.id+'_det']:''}`)];
+  const obsalerg = document.getElementById('f-obsalerg')?.value;
+  if (obsalerg) allines.push('📝 ' + obsalerg);
+  if (!allines.length) allines.push('Nenhuma alergia relatada');
+  if (D.al01==='sim') alertas.push('Alergia a medicamento(s) — verificar detalhes antes de prescrever');
+  if (D.al02==='sim') alertas.push('ALERGIA A LÁTEX — sala e materiais latex-free obrigatórios');
+  if (D.al05==='sim') atencoes.push('Alergia a antibiótico — ajustar profilaxia cirúrgica');
+  sec('Alergias', allines);
+
+  // Hábitos
+  const hsim = Q_HAB.filter(q=>D[q.id]==='sim');
+  const hlines = hsim.length ? hsim.map(q=>`✓ ${q.t.replace('?','')}${D[q.id+'_det']?' — '+D[q.id+'_det']:''}`) : ['Nenhum hábito de risco relatado'];
+  if (D.h04==='sim') alertas.push('Uso de cocaína ou estimulantes — risco cardiovascular aumentado');
+  if (D.h05==='sim') alertas.push('Uso não prescrito de opioides — tolerância aumentada');
+  sec('Hábitos', hlines);
+
+  // Alertas consolidados
+  if (alertas.length || atencoes.length) {
+    const adiv = document.createElement('div');
+    adiv.className = 'resumo-block';
+    adiv.innerHTML = '<h3>⚠ Alertas para o anestesiologista</h3>';
+    alertas.forEach(a => {
+      const el = document.createElement('div');
+      el.className = 'alerta-chip red';
+      el.innerHTML = `<span>🔴</span><span>${a}</span>`;
+      adiv.appendChild(el);
+    });
+    atencoes.forEach(a => {
+      const el = document.createElement('div');
+      el.className = 'alerta-chip yellow';
+      el.innerHTML = `<span>🟡</span><span>${a}</span>`;
+      adiv.appendChild(el);
+    });
+    wrap.appendChild(adiv);
+  }
+
+  // Rodapé do resumo
+  const rod = document.createElement('div');
+  rod.style.cssText = 'font-size:12px;color:#a0aec0;text-align:center;padding:1rem 0 .5rem;border-top:1px solid #e2e8f0;margin-top:1rem';
+  rod.innerHTML = `Preenchido em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}<br>Dr. José Gustavo Bombini · CRM-SP 112.643 · RQE Anestesiologia 34765`;
+  wrap.appendChild(rod);
+}
+
+// ── Helpers de texto ────────────────────────────────────────────────────────
+function fmtData(s) {
+  if (!s) return '';
+  const [y,m,d] = s.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function gerarTextoResumo() {
+  saveStep1();
+  const partes = [`*CHECKLIST PRÉ-OPERATÓRIO*\n_Dr. José Gustavo Bombini — CRM-SP 112.643_\n`];
+  partes.push(`*Paciente:* ${D.nome||'—'} | ${idade()} | ${D.sexo||'—'}`);
+  partes.push(`*Cirurgia:* ${D.cirurgia||'—'}${D.dtcir?' em '+fmtData(D.dtcir):''}`);
+  if (D.cirurgiao) partes.push(`*Cirurgião:* ${D.cirurgiao}`);
+  partes.push('');
+  const dsim = Q_DOENCAS.filter(q=>D[q.id]==='sim').map(q=>q.t.replace('?',''));
+  if (dsim.length) partes.push(`*Comorbidades:*\n${dsim.map(x=>'• '+x).join('\n')}`);
+  const rsim = Q_REM.filter(q=>D[q.id]==='sim').map(q=>q.t.replace('?',''));
+  if (rsim.length) partes.push(`*Medicamentos de atenção:*\n${rsim.map(x=>'• '+x).join('\n')}`);
+  const medv = meds.filter(m=>m.n.trim());
+  if (medv.length) partes.push(`*Remédios em uso:*\n${medv.map(m=>`• ${m.n}${m.d?' '+m.d:''}${m.f?' — '+m.f:''}`).join('\n')}`);
+  const alsim = Q_ALERG.filter(q=>D[q.id]==='sim').map(q=>q.t.replace('?',''));
+  if (alsim.length) partes.push(`*Alergias:*\n${alsim.map(x=>'• '+x).join('\n')}`);
+  const alertas = [];
+  if (D.jq3==='sim') alertas.push('GLP-1 recente — risco de broncoaspiração');
+  if (D.al02==='sim') alertas.push('ALERGIA A LÁTEX');
+  if (D.a03==='sim') alertas.push('Via aérea potencialmente difícil');
+  if (D.r10==='sim') alertas.push('IMAO em uso');
+  if (D.r08==='sim') alertas.push('Anticoagulante oral — avaliar suspensão');
+  if (D.d18==='sim') alertas.push('GESTAÇÃO confirmada ou suspeita');
+  if (D.d04==='sim') alertas.push('Marca-passo ou desfibrilador');
+  if (alertas.length) partes.push(`*🔴 ALERTAS:*\n${alertas.map(x=>'⚠ '+x).join('\n')}`);
+  partes.push(`\n_Preenchido em ${new Date().toLocaleDateString('pt-BR')}_`);
+  return partes.join('\n');
+}
+
+function enviarWpp() {
+  const txt = gerarTextoResumo();
+  const encoded = encodeURIComponent(txt);
+  // Número do consultório — substitua pelo número real
+  const numero = '5519997443120';
+  window.open(`https://wa.me/${numero}?text=${encoded}`, '_blank');
+}
+
+function copiarResumo() {
+  const txt = gerarTextoResumo();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => toast('Resumo copiado!'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    toast('Resumo copiado!');
+  }
+}
+</script>
+</body>
+</html>
